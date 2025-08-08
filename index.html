@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="mobile-web-app-capable" content="yes">
+    <title>My Tetris</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body>
+    <div class="grid place-items-center grid-cols-2 gap-3 w-full bg-gray-950 p-5 h-screen">
+        <div>
+            <img src="assets/logo.png"/>
+        </div>
+        <div class="grid place-items-center grid-cols-1 gap-1">
+            <button data-mode="Marathon" class="menu-btn w-full h-auto bg-white p-1 rounded-md">Marathon</button>
+            <button data-mode="Sprint" class="menu-btn w-full h-auto bg-white p-1 rounded-md">Sprint</button>
+            <input id="timeInput" class="w-full h-auto bg-white p-1 rounded-md" type="number" value="180" min="30" step="30"/>
+            <button data-mode="Ultra" class="menu-btn w-full h-auto bg-white p-1 rounded-md">Ultra</button>
+        </div>
+    </div>
+
+    <footer class="text-center text-xs text-gray-500 p-2 fixed bottom-0 w-full">
+        <p>Tetris © 1985~2025 Tetris Holding. Tetris logos, Tetris theme song and Tetriminos are trademarks of Tetris Holding. The Tetris trade dress is owned by Tetris Holding. Licensed to The Tetris Company. Tetris Game Design by Alexey Pajitnov. Tetris Logo Design by Roger Dean. All Rights Reserved.</p>
+    </footer>
+
+    <audio class="hidden" src="./audios/korobeiniki.mp3" autoplay loop></audio>
+
+    <script type="module" src="./js/menu.js"></script>
+</body>
+</html>

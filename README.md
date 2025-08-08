@@ -2,19 +2,16 @@
 ***
 
 ## Task
-TODO - What is the problem? And where is the challenge?
+The challenge is to build a feature-rich Tetris clone in pure JavaScript, adhering to the official Tetris Guideline specifications.
 
 ## Description
-TODO - How have you solved the problem?
+This project solves the task by creating a modular game architecture, separating game logic, rendering on canvas, and user controls.
 
 ## Installation
-TODO - How to install your project? npm install? make? make re?
+To install, clone the repository from Git, ensure you have Node.js installed, and then proceed to the usage instructions.
 
 ## Usage
-TODO - How does it work?
-```
-./my_project argument1 argument2
-```
+Run the local server using the command node html_server.js and open the provided URL in your web browser to play the game.
 
 ### The Core Team
 
