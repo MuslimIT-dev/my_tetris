@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="mobile-web-app-capable" content="yes">
+    <title>My Tetris</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body>
+    <div class="grid grid-cols-1 h-screen sm:grid-cols-2">
+        <!-- Game Area -->
+        <div class="grid place-items-center grid-cols-3 gap-1 w-full bg-gray-950 p-5">
+            <div class="col-span-2">
+                <canvas id="canvas" class="rounded-md bg-white"></canvas>
+            </div>
+            <div class="grid grid-cols-1 gap-1">
+                <p class="h-auto bg-white p-1 rounded-md shadow">Next:</p>
+                <canvas id="nextPiece" class="rounded-md bg-white"></canvas>
+                <p class="h-auto bg-white p-1 rounded-md shadow">Hold:</p>
+                <canvas id="holdPiece" class="rounded-md bg-white"></canvas>
+                <p id="scoreT" class="h-auto bg-white p-1 rounded-md shadow">Score: 0</p>
+                <p id="levelT" class="h-auto bg-white p-1 rounded-md shadow">Level: 0</p>
+                <button id="startBtn" class="h-auto bg-white p-1 rounded-md shadow">START</button>
+            </div>
+        </div>
+
+        <!-- For Desktop devices --> 
+        <div class="text-black pl-5 pt-5 hidden md:block">
+            <div class="p-1">
+                <span class="text-white bg-gray-950 p-1 rounded-md shadow">&uarr;, X, 1, 5, 9</span> rotate clockwise
+            </div>
+            <div class="p-1">
+                <span class="text-white bg-gray-950 p-1 rounded-md shadow">Ctrl, Z, 3, 7</span> rotate counterclockwise
+            </div>
+            <div class="p-1">
+                <span class="text-white bg-gray-950 p-1 rounded-md shadow">&rarr;, 6</span> right
+            </div>
+            <div class="p-1">
+                <span class="text-white bg-gray-950 p-1 rounded-md shadow">&larr;, 4</span> left
+            </div>
+            <div class="p-1">
+                <span class="text-white bg-gray-950 p-1 rounded-md shadow">&darr;, 2</span> soft drop
+            </div>
+            <div class="p-1">
+                <span class="text-white bg-gray-950 p-1 rounded-md shadow">Space, 8</span> hard drop
+            </div>
+            <div class="p-1">
+                <span class="text-white bg-gray-950 p-1 rounded-md shadow">Shift, C, 0</span> hold
+            </div>
+            <div class="p-1">
+                <span class="text-white bg-gray-950 p-1 rounded-md shadow">Esc, F1</span> pause
+            </div>
+        </div>
+        
+        <!-- For mobile and tablet devices -->
+        <div id="btns" class="text-white p-1 grid place-items-center grid-cols-2 bg-white-100 md:hidden ms:grid-cols-1">
+            <div class="gap-1 grid place-items-center">
+                <button onclick="phoneControl('ArrowUp')" class="w-8 bg-gray-950 p-1 rounded-md shadow">&uarr;</button>
+                <div>
+                    <button onclick="phoneControl('ArrowLeft')" class="w-8 bg-gray-950 p-1 rounded-md shadow">&larr;</button>
+                    <button onclick="phoneControl('ArrowDown')" class="w-8 bg-gray-950 p-1 rounded-md shadow">&darr;</button>
+                    <button onclick="phoneControl('ArrowRight')" class="w-8 bg-gray-950 p-1 rounded-md shadow">&rarr;</button>
+                </div>
+            </div>
+            <div class="grid grid-cols-2 gap-1 md">
+                <button onclick="phoneControl('KeyZ')" class="h-auto bg-gray-950 p-1 rounded-md shadow">&#8634;</button> <!-- Rotate counterclockwise -->
+                <button onclick="phoneControl('Space')" class="h-auto bg-gray-950 p-1 rounded-md shadow">&#9660;</button> <!-- Hard drop -->
+                <button onclick="phoneControl('KeyC')" class="h-auto bg-gray-950 p-1 rounded-md shadow">hold</button>
+                <button onclick="phoneControl('Escape')" class="h-auto bg-gray-950 p-1 rounded-md shadow">&#9655;| |</button> <!-- Pause -->
+            </div>
+        </div>
+    </div>
+    <audio class="hidden" src="./audios/korobeiniki2.mp3" autoplay loop></audio>
+    <script type="module" src="./js/my_tetris.js"></script>
+</body>
+</html>
